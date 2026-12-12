@@ -1167,8 +1167,9 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmdLine, int) {
     // Keep existing preferences when the product key changes; leave the old key intact.
     HKEY oldSettings{}, newSettings{};
     if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\BatteryHubNative", 0, KEY_READ, &oldSettings) == ERROR_SUCCESS) {
-        if (RegCreateKeyExW(HKEY_CURRENT_USER, kSettingsKey, 0, nullptr, 0, KEY_WRITE, nullptr, &newSettings, nullptr) == ERROR_SUCCESS) {
-            RegCopyTreeW(oldSettings, nullptr, newSettings);
+        DWORD disposition{};
+        if (RegCreateKeyExW(HKEY_CURRENT_USER, kSettingsKey, 0, nullptr, 0, KEY_WRITE, nullptr, &newSettings, &disposition) == ERROR_SUCCESS) {
+            if (disposition == REG_CREATED_NEW_KEY) RegCopyTreeW(oldSettings, nullptr, newSettings);
             RegCloseKey(newSettings);
         }
         RegCloseKey(oldSettings);
