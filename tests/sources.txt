@@ -1,0 +1,27 @@
+tests/astro_driver_test.cpp src/drivers/astro.cpp
+tests/steelseries_mouse_test.cpp src/drivers/steelseries.cpp
+tests/rapoo_protocol_test.cpp
+tests/rapoo_driver_test.cpp src/drivers/rapoo.cpp
+tests/ninjutso_driver_test.cpp src/drivers/ninjutso.cpp
+tests/cherry_driver_test.cpp src/drivers/cherry.cpp
+tests/ninjutso_cable_test.cpp src/drivers/ninjutso.cpp
+tests/machenike_driver_test.cpp src/drivers/machenike.cpp
+tests/niceboy_driver_test.cpp src/drivers/niceboy.cpp
+tests/alienware_driver_test.cpp src/drivers/alienware.cpp
+tests/mchose_modern_driver_test.cpp src/drivers/mchose_modern.cpp
+tests/mchose_glw_driver_test.cpp src/drivers/mchose_glw.cpp
+tests/vaxee_driver_test.cpp src/drivers/vaxee.cpp
+tests/finalmouse_driver_test.cpp src/drivers/finalmouse.cpp
+tests/keychron_driver_test.cpp src/drivers/keychron.cpp
+tests/hyperx_haste_driver_test.cpp src/drivers/hyperx.cpp
+tests/galaxy_buds_protocol_test.cpp
+tests/logitech_g435_0adf_test.cpp
+tests/xenta_protocol_test.cpp src/drivers/xenta_protocol.cpp
+tests/labels_test.cpp src/labels.cpp
+tests/brands_test.cpp src/brands.cpp
+tests/arbiter_driver_test.cpp src/drivers/arbiter.cpp src/drivers/lamzu.cpp
+tests/dareu_driver_test.cpp src/drivers/dareu.cpp
+tests/semico_driver_test.cpp src/drivers/semico.cpp
+tests/steelseries_driver_test.cpp src/drivers/steelseries.cpp
+tests/sonix_driver_test.cpp src/drivers/sonix.cpp
+tests/catalog_test.cpp
