@@ -1,5 +1,6 @@
 build/
 __pycache__/
+battery-hub-Lite.exe
 BatteryHubNative.exe
-BatteryHubNative-dump.txt
+battery-hub-Lite-dump.txt
 *.log

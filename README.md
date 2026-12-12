@@ -1,6 +1,6 @@
-# Battery Hub Native
+# battery-hub-Lite
 
-Windows 10/11 x64 原生版本。从 [Releases](https://github.com/molian666/battery-hub-native/releases/latest) 下载 `BatteryHubNative.exe`，双击即可运行。程序使用 C++20 和 Win32，运行时无需 Electron、Node.js、Python 或额外的第三方 DLL。首次运行不会设置开机启动。
+Windows 10/11 x64 原生版本。从 [Releases](https://github.com/molian666/battery-hub-Lite/releases/latest) 下载 `battery-hub-Lite.exe`，双击即可运行。程序使用 C++20 和 Win32，运行时无需 Electron、Node.js、Python 或额外的第三方 DLL。首次运行不会设置开机启动。
 
 ## 使用
 
@@ -8,11 +8,11 @@ Windows 10/11 x64 原生版本。从 [Releases](https://github.com/molian666/bat
 - 任务栏空间有限时，可切换到单设备滚轮模式，或选择托盘图标。纯托盘模式用彩色数字标明电量，悬停可查看名称和充电状态。Windows 可能将新图标收入隐藏区域，可从箭头菜单拖出。读数暂时缺失时会淡化上一次的数字。
 - 右键菜单可立即刷新、调整顺序、隐藏设备、切换语言或设置开机自启动。刷新间隔可选 30、60、120、300 秒，默认 60 秒。设备插拔和唤醒会提前触发读取。任务栏模式通过红色电量条标记低电量，托盘模式还提供低电量气泡提醒。
 - 运行时只使用其中一个版本，避免两套程序争用同一个 USB 接收器。请先从菜单退出再移动或替换 EXE。
-- 设置存放在当前用户的 HKCU\Software\BatteryHubNative。不会导入 Electron 的历史数据、手动校准或设备设置。设备支持范围取决于原生驱动。此版未包含 Electron 仪表盘、历史曲线、问题上报或在线更新。
+- 设置存放在当前用户的 HKCU\Software\battery-hub-Lite。不会导入 Electron 的历史数据、手动校准或设备设置。设备支持范围取决于原生驱动。此版未包含 Electron 仪表盘、历史曲线、问题上报或在线更新。
 
 ## 添加与管理设备
 
-点击任务栏电量组件或托盘图标，选择「添加与管理设备」。也可运行 `BatteryHubNative.exe --manage`，已运行时会打开同一实例的窗口。
+点击任务栏电量组件或托盘图标，选择「添加与管理设备」。也可运行 `battery-hub-Lite.exe --manage`，已运行时会打开同一实例的窗口。
 
 - **自动发现**  支持的设备会自动保存。蓝牙直连可读取 Windows 电量属性。对已连接且没有系统电量的低功耗蓝牙设备，程序还会尝试读取标准 GATT 电池服务 180F 的 2A19 特征。
 - **添加**  「立即扫描」会列出 Windows 枚举到的蓝牙设备、可用的 USB HID 设备和部分有名称的历史接收器。选中「可添加」行，确认名称后点击「添加」。未配对时点击「配对蓝牙设备」进入 Windows 设置，配对后再次扫描。
@@ -28,10 +28,10 @@ Windows 10/11 x64 原生版本。从 [Releases](https://github.com/molian666/bat
 在此目录打开 PowerShell。使用 --tray 可临时从纯托盘模式启动，菜单切换模式后程序会记住选择。
 
 ```powershell
-.\BatteryHubNative.exe --tray
-.\BatteryHubNative.exe --quit
-.\BatteryHubNative.exe --list | Out-String
-.\BatteryHubNative.exe --demo
+.\battery-hub-Lite.exe --tray
+.\battery-hub-Lite.exe --quit
+.\battery-hub-Lite.exe --list | Out-String
+.\battery-hub-Lite.exe --demo
 ```
 
 --list 执行一次本机扫描并退出。--demo 仅显示模拟设备，测试结束后退出再正常启动。--dump 会生成包括设备标识的本地诊断文件，分享前请自行检查。
@@ -50,7 +50,7 @@ build.py 会并行编译并复用未改动的目标文件。test.py 编译运行
 
 ## 来源及许可
 
-本目录是 [Wireless-Device-Battery-Monitor-CN](https://github.com/fuyue521/Wireless-Device-Battery-Monitor-CN) 1.0.9 Windows 源码的修改版本，原项目为 [Wireless-Device-Battery-Monitor](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor)。保留 [GPLv3 许可](LICENSE) 和 [贡献者名单](CONTRIBUTORS.md)。程序图标来自 Battery Hub 项目，见 [MIT 许可](res/LICENSE-icon.txt)。
+本目录是 [Wireless-Device-Battery-Monitor-CN](https://github.com/fuyue521/Wireless-Device-Battery-Monitor-CN) 1.0.9 Windows 源码的修改版本，原项目为 [Wireless-Device-Battery-Monitor](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor)。保留 [GPLv3 许可](LICENSE) 和 [贡献者名单](CONTRIBUTORS.md)。程序图标来自 battery-hub-Lite 项目，见 [MIT 许可](res/LICENSE-icon.txt)。
 
 2026-12-13 的修改包括独立程序标识和设置、逐设备配色、多设备默认布局、低优先级采集、按需启动重试、可调刷新周期、跳过重复绘制、减少任务栏查询、移除上游更新与反馈、Phone Link 和外部 HeadsetControl 调用，以及独立构建和测试脚本。
 

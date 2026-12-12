@@ -135,7 +135,7 @@ INT_PTR CALLBACK proc(HWND h,UINT msg,WPARAM wp,LPARAM lp) {
     if (msg==WM_INITDIALOG) {
         g_manager=h;
         style::init(h);
-        SetWindowTextW(h,(Key(L"Battery Hub  ·  ")+T(L"Device manager")).c_str());
+        SetWindowTextW(h,(Key(L"battery-hub-Lite  ·  ")+T(L"Device manager")).c_str());
         for(int i:{100,101,102,105,108,109,111,112,113,114,115,2}) {
             wchar_t value[256]{};
             GetDlgItemTextW(h,i,value,256);

@@ -68,7 +68,7 @@ def manager_dialog():
         (button,107,374,202,61,21,"Save",action),
     ]
     data = pack("<IIHhhhh",0x80C808C0,0,len(items),0,0,450,234)
-    data += bytes(4)+ident("Battery Hub")+pack("<H",10)+ident("Segoe UI")
+    data += bytes(4)+ident("battery-hub-Lite")+pack("<H",10)+ident("Segoe UI")
     for kind,num,x,y,w,h,text,style in items:
         data = aligned(data)+pack("<IIhhhhH",0x50000000|style,0,x,y,w,h,num)
         data += ident(kind)+ident(text)+bytes(2)

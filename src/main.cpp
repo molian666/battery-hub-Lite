@@ -1,4 +1,4 @@
-// Battery Hub - tray app showing the battery level of wireless mice, headsets and Bluetooth devices.
+// battery-hub-Lite - tray app showing the battery level of wireless mice, headsets and Bluetooth devices.
 #include <windows.h>
 #include <shellapi.h>
 #include <dbt.h>
@@ -53,11 +53,11 @@ enum MenuId : UINT {
 };
 enum DeviceCmd : UINT { DEV_TOGGLE, DEV_LEFT, DEV_RIGHT, DEV_COLOR, DEV_STRIDE = DEV_COLOR + colorCount };
 
-const wchar_t* kAppName = L"Battery Hub";
+const wchar_t* kAppName = L"battery-hub-Lite";
 const wchar_t* kRunKey = L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
-const wchar_t* kRunValue = L"BatteryHubNative";
+const wchar_t* kRunValue = L"battery-hub-Lite";
 
-const wchar_t* kSettingsKey = L"Software\\BatteryHubNative";
+const wchar_t* kSettingsKey = L"Software\\battery-hub-Lite";
 
 HINSTANCE g_inst;
 HWND g_hwnd;
@@ -474,7 +474,7 @@ void UpdatePlaceholder() {
     if (!any && !g_placeholder) {
         if (!g_placeholderIcon) g_placeholderIcon = RenderIcon(L"-", -1, Foreground(), Foreground(), true);
         if (!g_placeholderIcon) return;  // GDI exhausted: leave the tray alone and try again on the next tick
-        g_placeholder = TrayCall(NIM_ADD, PLACEHOLDER_ID, g_placeholderIcon, std::wstring(L"Battery Hub\n") + T(L"No devices with battery info found"));
+        g_placeholder = TrayCall(NIM_ADD, PLACEHOLDER_ID, g_placeholderIcon, std::wstring(L"battery-hub-Lite\n") + T(L"No devices with battery info found"));
     } else if (any && g_placeholder) {
         TrayDelete(PLACEHOLDER_ID);
         g_placeholder = false;
@@ -579,7 +579,7 @@ void UpdateWidget() {
         if (!tip.empty()) tip += L"\n";
         tip += e->st.name + L": " + StatusText(*e);
     }
-    if (tip.empty()) tip = std::wstring(L"Battery Hub：") + T(L"No devices with battery info found");
+    if (tip.empty()) tip = std::wstring(L"battery-hub-Lite：") + T(L"No devices with battery info found");
     widget::SetItems(items, tip);
 }
 
@@ -1086,7 +1086,7 @@ LRESULT CALLBACK WndProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
     return DefWindowProcW(h, msg, wp, lp);
 }
 
-// `BatteryHubNative.exe --list` prints what it finds, `--dump` every HID collection.
+// `battery-hub-Lite.exe --list` prints what it finds, `--dump` every HID collection.
 int ListToConsole(bool dump) {
     HANDLE out = GetStdHandle(STD_OUTPUT_HANDLE);
     if (!out || out == INVALID_HANDLE_VALUE) {
@@ -1105,7 +1105,7 @@ int ListToConsole(bool dump) {
         std::wstring text = DumpHidCollections();
         wchar_t path[MAX_PATH] = {};
         GetTempPathW(MAX_PATH, path);
-        wcscat_s(path, L"BatteryHubNative-dump.txt");
+        wcscat_s(path, L"battery-hub-Lite-dump.txt");
         HANDLE f = CreateFileW(path, GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
         bool saved = false;
         if (f != INVALID_HANDLE_VALUE) {
@@ -1156,19 +1156,28 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmdLine, int) {
     if (cmdLine && wcsstr(cmdLine, L"--list")) return ListToConsole(false);
     if (cmdLine && wcsstr(cmdLine, L"--dump")) return ListToConsole(true);
     if (cmdLine && wcsstr(cmdLine, L"--quit")) {  // used by the installer before upgrading/uninstalling
-        if (HWND w = FindWindowW(L"BatteryHubNativeWnd", nullptr)) {
+        if (HWND w = FindWindowW(L"battery-hub-LiteWnd", nullptr)) {
             PostMessageW(w, WM_CLOSE, 0, 0);
-            for (int i = 0; i < 50 && FindWindowW(L"BatteryHubNativeWnd", nullptr); i++) Sleep(100);
+            for (int i = 0; i < 50 && FindWindowW(L"battery-hub-LiteWnd", nullptr); i++) Sleep(100);
         }
         return 0;
     }
     g_inst = inst;
     g_demo = cmdLine && wcsstr(cmdLine, L"--demo");
+    // Keep existing preferences when the product key changes; leave the old key intact.
+    HKEY oldSettings{}, newSettings{};
+    if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\BatteryHubNative", 0, KEY_READ, &oldSettings) == ERROR_SUCCESS) {
+        if (RegCreateKeyExW(HKEY_CURRENT_USER, kSettingsKey, 0, nullptr, 0, KEY_WRITE, nullptr, &newSettings, nullptr) == ERROR_SUCCESS) {
+            RegCopyTreeW(oldSettings, nullptr, newSettings);
+            RegCloseKey(newSettings);
+        }
+        RegCloseKey(oldSettings);
+    }
 
-    HANDLE mutex = CreateMutexW(nullptr, TRUE, L"Local\\BatteryHubNativeTray");
+    HANDLE mutex = CreateMutexW(nullptr, TRUE, L"Local\\battery-hub-LiteTray");
     if (mutex && GetLastError() == ERROR_ALREADY_EXISTS) {
         if (cmdLine && wcsstr(cmdLine,L"--manage"))
-            if (HWND existing=FindWindowW(L"BatteryHubNativeWnd",nullptr)) PostMessageW(existing,WM_APP+21,0,0);
+            if (HWND existing=FindWindowW(L"battery-hub-LiteWnd",nullptr)) PostMessageW(existing,WM_APP+21,0,0);
         return 0;
     }  // NULL: no guard, but keep running
 
@@ -1179,7 +1188,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmdLine, int) {
     WNDCLASSEXW wc{ sizeof(wc) };
     wc.lpfnWndProc = WndProc;
     wc.hInstance = inst;
-    wc.lpszClassName = L"BatteryHubNativeWnd";
+    wc.lpszClassName = L"battery-hub-LiteWnd";
     RegisterClassExW(&wc);
     // A hidden top-level window (not message-only) so it receives the TaskbarCreated broadcast.
     g_hwnd = CreateWindowExW(WS_EX_TOOLWINDOW, wc.lpszClassName, kAppName, WS_POPUP, 0, 0, 0, 0, nullptr, nullptr, inst, nullptr);

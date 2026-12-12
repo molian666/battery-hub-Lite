@@ -1,6 +1,6 @@
 # Contributors
 
-以下保留上游中文项目的贡献者说明。Battery Hub Native 的修改见 [README](README.md)。
+以下保留上游中文项目的贡献者说明。battery-hub-Lite 的修改见 [README](README.md)。
 
 本仓库（Wireless-Device-Battery-Monitor-CN）是 [krisgfx9/Wireless-Device-Battery-Monitor](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor) 的简体中文衍生版本。
 

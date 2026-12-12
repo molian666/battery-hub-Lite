@@ -25,7 +25,7 @@ with concurrent.futures.ThreadPoolExecutor(min(os.cpu_count() or 2, 8)) as pool:
 from resources import write_resources
 write_resources(build / "app.res")
 libs = ["-lbluetoothapis","-lhid","-lsetupapi","-lcfgmgr32","-lole32","-loleaut32",
-        "-lcomctl32","-lgdi32","-lruntimeobject","-lws2_32"]
+        "-lcomctl32","-lgdi32","-lruntimeobject","-lws2_32","-ladvapi32"]
 if "--test-ui" in sys.argv:
     # The harness owns an invisible dialog and uses an in-memory demo catalog.
     inputs = [obj for obj in objects if Path(obj).name != "src_main.o"]
@@ -35,4 +35,4 @@ if "--test-ui" in sys.argv:
     subprocess.run([target],check=True,timeout=15)
 else:
     subprocess.run(flags + ["-static","-mwindows","-s","-Wl,--gc-sections",*objects,"build/app.res",
-                   *libs,"-o",os.getenv("BH_OUTPUT","BatteryHubNative.exe")],check=True)
+                   *libs,"-o",os.getenv("BH_OUTPUT","battery-hub-Lite.exe")],check=True)

@@ -12,7 +12,7 @@
 //
 // Where languages come from:
 //  * the lang\*.txt files of the repository, built into the exe (adding one = adding a file, no code)
-//  * a "lang" folder next to BatteryHubNative.exe and %APPDATA%\BatteryHubNative\lang: any .txt file there
+//  * a "lang" folder next to battery-hub-Lite.exe and %APPDATA%\battery-hub-Lite\lang: any .txt file there
 //    appears in the Language menu without rebuilding, and one with the same @code as a built-in language
 //    replaces its phrases (to fix a word locally).
 // The --list / --dump output stays English on purpose (it is pasted into GitHub issues).
@@ -38,7 +38,7 @@ std::wstring Choice();
 void SetChoice(const std::wstring& code);
 // True for right-to-left languages (Hebrew, Arabic): menus are laid out from the right.
 bool Rtl();
-// Creates %APPDATA%\BatteryHubNative\lang with a template of every phrase and opens it in Explorer.
+// Creates %APPDATA%\battery-hub-Lite\lang with a template of every phrase and opens it in Explorer.
 void OpenUserFolder();
 
 }  // namespace i18n
